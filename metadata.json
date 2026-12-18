@@ -1,0 +1,6 @@
+{
+  "name": "FAIT AI Workout Planner",
+  "description": "Personalized AI Workout Planner Engine for FAIT (Personalized AI Fitness Trainer) featuring safety-filtered Gemini planning, deterministic validation, and double-progression overload tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

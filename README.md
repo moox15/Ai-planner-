@@ -1,11 +1,26 @@
-<div align="center">
+# FAIT – مُولّد خطط التمرين بالذكاء الاصطناعي (Personalized AI Workout Plan Generator)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+تطبيق ويب عربي متكامل (`RTL`) مصمم لوظيفة واحدة واضحة: جمع بيانات المتدرب وأهدافه ومعداته وتفضيلاته وإصاباته عبر استبيان من 7 خطوات، وإرسالها مباشرة إلى **Google Gemini API** عبر الخادم لتوليد خطة تمرين أسبوعية مخصصة وآمنة، ثم عرضها وحفظها محلياً في المتصفح عبر **IndexedDB**.
 
-  <h1>Built with AI Studio</h2>
+## المعمارية والالتزام التام بعدم وجود خطط بديلة (Zero-Fallback)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **المحرك الوحيد للتوليد**: `Google Gemini API` من جهة الخادم (`server/geminiClient.ts`) باستخدام `@google/genai` ونموذج `gemini-3.5-flash-lite` مع استجابة JSON منظمة ومفحوصة صارماً عبر الخادم.
+- **سياسة الصفر بدائل (Zero-Fallback Policy)**: لا يحتوي المشروع على أي مولد خطط محلي، أو قوالب جاهزة، أو استجابات وهمية، أو إعادة محاولة خفية. في حال تعذر الاتصال بـ Gemini أو رفضت بوابة السلامة المخرجات، تظهر رسالة خطأ واضحة مع الاحتفاظ بإجابات المتدرب وزر إعادة المحاولة يدوياً.
+- **بوابة تحقق صارمة للسلامة (`shared/planValidator.ts`)**:
+  - رفض أي خطة تتضمن تمريناً مستبعداً (`exercises_disliked` أو `exercises_to_avoid`).
+  - رفض أي استخدام لمعدات غير متوفرة في اختيار المتدرب.
+  - فرض الرفض الطبي الوقائي عند الإبلاغ عن ألم شديد أو حاد أو غير مفسر أو علامات خطورة عصبية، دون تشخيص طبي.
+- **التخزين المحلي (`src/storage/savedPlansDb.ts`)**: حفظ الخطط المعتمدة محلياً في المتصفح عبر `IndexedDB` مع دعم العرض وإعادة التسمية والحذف.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## إعداد مفتاح Google Gemini API
 
-</div>
+1. افتح إعدادات المشروع في AI Studio: **Settings > Secrets**.
+2. أضف المتغير `GEMINI_API_KEY` وضع مفتاح Google Gemini API الصالح الخاص بك.
+3. يعمل الخادم على المنفذ `3000` دون الحاجة إلى كشف المفتاح في واجهة المتصفح أو إعداد رابط خادم خارجي.
+
+## الأوامر الأساسية
+
+- `npm run dev` — تشغيل خادم التطوير (Express + Vite على المنفذ `3000`)
+- `npm test` — تشغيل اختبارات التحقق من السلامة والمصادقة (`tsx server/tests/validatorCheck.ts`)
+- `npm run lint` — فحص الأنواع (`tsc --noEmit`)
+- `npm run build` — بناء حزمة الإنتاج عبر Vite
