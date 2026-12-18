@@ -24,3 +24,21 @@
 - `npm test` — تشغيل اختبارات التحقق من السلامة والمصادقة (`tsx server/tests/validatorCheck.ts`)
 - `npm run lint` — فحص الأنواع (`tsc --noEmit`)
 - `npm run build` — بناء حزمة الإنتاج عبر Vite
+
+ 
+## AI Nutrition Analysis
+
+An independent nutrition-analysis screen is available from the main navigation. It accepts JPG, PNG, and WEBP meal photos (up to 8 MB), sends the image to the Express backend, and uses the configured Gemini API for food recognition and approximate portion/macronutrient estimates.
+
+### Scope and limitations
+- Nutrition analysis is separate from the workout-plan generation workflow.
+- This implementation currently uses Gemini Vision. It does **not** claim to run PlateCalc's YOLOv8 weights or FoodSeg103 segmentation model.
+- Image-only portion estimates are approximate. Hidden ingredients, cooking oil, exact mass, and overlapping foods cannot be established reliably from one photo.
+- Users can edit food names, portions, and nutrient values before explicitly confirming.
+- Confirmed meal history is stored in the current browser's localStorage only. It is not server-side account history or cross-device sync.
+- Gemini credentials remain on the server.
+
+Optional environment variable:
+- `GEMINI_NUTRITION_MODEL` — model used for image analysis; defaults to `gemini-2.5-flash`.
+
+Endpoint: `POST /api/nutrition/analyze-meal` with JSON fields `imageBase64` and `mimeType`.
