@@ -5,13 +5,14 @@ import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { isGeminiConfigured } from './server/geminiClient.ts';
 import { workoutPlanRouter } from './server/routes/workoutPlanRoutes.ts';
+import { nutritionRouter } from './server/routes/nutritionRoutes.ts';
 
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT ?? 3000);
   const isProd = process.env.NODE_ENV === 'production';
 
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '12mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -23,6 +24,7 @@ async function startServer() {
   });
 
   app.use('/api', workoutPlanRouter);
+  app.use('/api', nutritionRouter);
 
   if (!isProd) {
     const vite = await createViteServer({
