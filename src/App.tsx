@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BookmarkCheck, Dumbbell, Home, PlusCircle } from 'lucide-react';
+import { BookmarkCheck, Dumbbell, Home, PlusCircle, Utensils } from 'lucide-react';
 import type {
   GeminiWorkoutPlanResponse,
   GenerationMetadata,
@@ -23,8 +23,9 @@ import { ReviewAnswersScreen } from './components/ReviewAnswersScreen.tsx';
 import { GeneratingScreen, type GenerationErrorState } from './components/GeneratingScreen.tsx';
 import { GeneratedPlanScreen } from './components/GeneratedPlanScreen.tsx';
 import { SavedPlansScreen } from './components/SavedPlansScreen.tsx';
+import { NutritionAnalysisScreen } from './components/NutritionAnalysisScreen.tsx';
 
-type ActiveScreen = 'home' | 'step' | 'review' | 'generating' | 'plan' | 'saved';
+type ActiveScreen = 'home' | 'step' | 'review' | 'generating' | 'plan' | 'saved' | 'nutrition';
 
 interface GeneratedPlanViewState {
   plan: GeminiWorkoutPlanResponse;
@@ -291,6 +292,19 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setScreen('nutrition')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                screen === 'nutrition'
+                  ? 'bg-blue-600/20 text-white border border-sky-500/40'
+                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+              }`}
+            >
+              <Utensils className="h-3.5 w-3.5 text-emerald-400" />
+              <span>تحليل التغذية</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setScreen('saved')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 screen === 'saved'
@@ -318,6 +332,8 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        {screen === 'nutrition' && <NutritionAnalysisScreen />}
+
         {screen === 'home' && (
           <HomeStartScreen
             savedCount={savedPlans.length}
